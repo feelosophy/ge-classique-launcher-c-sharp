@@ -137,3 +137,38 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# .NET / C#
+bin/
+obj/
+[Bb]uild/
+[Rr]elease/
+[Dd]ebug/
+TestResults/
+*.trx
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+
+# Publish artifacts
+publish/
+*.Publish.xml
+*.pubxml.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.opendb
+*.cachefile
+
+# JetBrains Rider / IntelliJ
+.idea/
+*.iml

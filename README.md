@@ -27,20 +27,22 @@ The launcher is expected to be placed in the game root folder, for example `D:\G
 - `GeClassiqueLauncher.App/` - WPF application.
 - `GeClassiqueLauncher.Tests/` - xUnit tests for pure logic.
 - `launcher_config.example.json` - external config template.
-- `tools/iz.exe`, `tools/ez.exe`, `tools/af.exe` - placeholders only.
+- `tools/iz.exe`, `tools/ez.exe`, `tools/af.exe` - input binaries for bundling into launcher at publish time.
 
-## Required External Binaries
+## Bundled Patch Tools
 
-Place real binaries in either:
-- game root folder next to launcher executable, or
-- `tools/` subfolder next to launcher executable.
+Patch tools are embedded into the launcher executable as resources at build/publish time.
 
-Required files:
-- `iz.exe`
-- `ez.exe`
-- `af.exe`
+Required input files in repository before publish:
+- `tools/iz.exe`
+- `tools/ez.exe`
+- `tools/af.exe`
 
-The repository includes placeholder files. Replace them with real binaries before running updates.
+Runtime behavior:
+- Launcher first checks external tool locations (next to launcher or `tools/` subfolder) for development override.
+- If not found, launcher extracts bundled tools from executable resources to a temp directory and uses them.
+
+For production with only two files (`launcher exe` and `launcher_config.json`), make sure real tool binaries are present in repository `tools/` before running `dotnet publish`.
 
 ## Configuration
 
@@ -183,8 +185,14 @@ Single-file tradeoff:
 - easier deployment (one main executable),
 - may have slower first launch and extraction overhead depending on publish options.
 
+If you need a custom launcher filename:
+
+```bash
+dotnet publish GeClassiqueLauncher.App/GeClassiqueLauncher.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:AssemblyName=Launcher
+```
+
 ## Known Limitations
 
 - Resume behavior depends on server support for HTTP Range requests.
 - IPF tool output expectations (`<name>.zip`, `<name>` folder) are enforced; if tool output contract differs, adjust `PatchApplier`.
-- This repository does not include real patch tool binaries.
+- Placeholder binaries in `tools/` are not usable. Replace them with real binaries before publish.

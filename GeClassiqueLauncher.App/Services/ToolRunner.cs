@@ -1,10 +1,14 @@
 using System.Diagnostics;
+using System.Reflection;
 using GeClassiqueLauncher.App.Exceptions;
 
 namespace GeClassiqueLauncher.App.Services;
 
 public sealed class ToolRunner(IConfigManager configManager) : IToolRunner
 {
+    private static readonly string BundledToolsExtractDir =
+        Path.Combine(Path.GetTempPath(), "GeClassiqueLauncher", "bundled-tools");
+
     public string ResolveToolPath(string toolName)
     {
         var candidates = new[]
@@ -23,7 +27,13 @@ public sealed class ToolRunner(IConfigManager configManager) : IToolRunner
             }
         }
 
-        throw new ToolExecutionError($"Tool not found: {toolName}. Checked game root and tools subfolder.");
+        var bundledPath = TryExtractBundledTool(toolName);
+        if (!string.IsNullOrWhiteSpace(bundledPath))
+        {
+            return bundledPath;
+        }
+
+        throw new ToolExecutionError($"Tool not found: {toolName}. Checked game root, tools subfolder, and bundled resources.");
     }
 
     public async Task RunToolAsync(string toolName, string arguments, string workingDirectory, CancellationToken cancellationToken)
@@ -77,5 +87,24 @@ public sealed class ToolRunner(IConfigManager configManager) : IToolRunner
         {
             throw new ToolExecutionError($"Tool execution failed for {toolName}.", ex);
         }
+    }
+
+    private static string? TryExtractBundledTool(string toolName)
+    {
+        var resourceName = $"BundledTools.{toolName}";
+        var assembly = Assembly.GetExecutingAssembly();
+        using var resourceStream = assembly.GetManifestResourceStream(resourceName);
+        if (resourceStream is null)
+        {
+            return null;
+        }
+
+        Directory.CreateDirectory(BundledToolsExtractDir);
+        var outputPath = Path.Combine(BundledToolsExtractDir, toolName);
+
+        using var outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write, FileShare.Read);
+        resourceStream.CopyTo(outputStream);
+        outputStream.Flush();
+        return outputPath;
     }
 }

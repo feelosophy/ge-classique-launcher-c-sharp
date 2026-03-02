@@ -11,8 +11,8 @@
 
   <ItemGroup>
     <None Include="..\\launcher_config.example.json" Link="launcher_config.example.json" CopyToOutputDirectory="Never" />
-    <None Include="..\\tools\\iz.exe" Link="tools\\iz.exe" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\\tools\\ez.exe" Link="tools\\ez.exe" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\\tools\\af.exe" Link="tools\\af.exe" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\\tools\\iz.exe" Link="tools\\iz.exe" LogicalName="BundledTools.iz.exe" />
+    <EmbeddedResource Include="..\\tools\\ez.exe" Link="tools\\ez.exe" LogicalName="BundledTools.ez.exe" />
+    <EmbeddedResource Include="..\\tools\\af.exe" Link="tools\\af.exe" LogicalName="BundledTools.af.exe" />
   </ItemGroup>
 </Project>
