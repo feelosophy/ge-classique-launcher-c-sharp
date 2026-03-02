@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "SERVER_1": "http://46.8.210.98/patch/",
+    "SERVER_2": "http://127.0.0.1:8080/patch/"
+  },
+  "selectedServerKey": "SERVER_1",
+  "gameLanguage": "en",
+  "gameExeByLanguage": {
+    "en": "ge.exe",
+    "ru": "gr.exe"
+  },
+  "gameExeArgsByLanguage": {
+    "en": ["-SERVICE", "-USEMULTIPLEIPF", "-USELOADINGIMG"],
+    "ru": ["-SERVICE", "-USEMULTIPLEIPF", "-USELOADINGIMG"]
+  },
+  "autoStartGameAfterUpdate": false,
+  "stateFileName": "launcher.state",
+  "uiText": {
+    "start": "START",
+    "stop": "STOP",
+    "play": "Play",
+    "autoStart": "Auto-start game after update"
+  }
+}
